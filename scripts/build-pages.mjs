@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
@@ -13,6 +14,7 @@ for(const item of ['index.html','styles.css','app.js','catalog-list.json','robot
 
 const prefix='/raxol-cote-divoire';
 const htmlPath=path.join(output,'index.html');
-const html=fs.readFileSync(htmlPath,'utf8').replace(/(["'])\/(assets|styles\.css|app\.js|catalog-list\.json|boutique\/)/g,(_match,quote,target)=>quote+prefix+'/'+target);
+const appHash=crypto.createHash('sha256').update(fs.readFileSync(path.join(output,'app.js'))).digest('hex').slice(0,12);
+const html=fs.readFileSync(htmlPath,'utf8').replace(/(["'])\/(assets|styles\.css|app\.js|catalog-list\.json|boutique\/)/g,(_match,quote,target)=>quote+prefix+'/'+target).replaceAll(`${prefix}/app.js"`,`${prefix}/app.js?v=${appHash}"`);
 fs.writeFileSync(htmlPath,html);
 fs.writeFileSync(path.join(output,'404.html'),html);
