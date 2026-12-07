@@ -52,7 +52,7 @@ function homePage(){const byId=id=>products.find(p=>parseInt(new URL(p.url).path
 function render(){if(slideTimer){clearInterval(slideTimer);slideTimer=null}nav();let fullPath=decodeURI(location.pathname);if(fullPath===ROOT+'/')fullPath=BASE;const idx=products.findIndex(p=>productPath(p)===fullPath);let path=ROOT&&fullPath.startsWith(ROOT)?fullPath.slice(ROOT.length):fullPath;if(idx>=0){productDetail(products[idx]);return}
  if(path==='/boutique/panier'){cartPage();return}
  if(/\/boutique\/(connexion|mon-compte|commande|identite|historique-commandes|adresses|avoirs|reduction)(\/|$)/.test(path)){accountPage(path.split('/')[2]);return}
- if(path===BASE||path==='/boutique'){homePage();return}
+ if(path==='/boutique/'||path==='/boutique'){homePage();return}
  if(path.endsWith('/promotions')){listingPage('Promotions',products.filter(p=>parseInt(new URL(p.url).pathname.split('/').pop(),10)===26).map(p=>({...p,original:'9 744 CFA',badge:'PROMO ! −35%'})),path);return}
  if(path.endsWith('/nouveaux-produits')){listingPage('Nouveaux produits',products.filter(p=>parseInt(new URL(p.url).pathname.split('/').pop(),10)===1389),path);return}
  if(path.endsWith('/meilleures-ventes')){listingPage('Meilleures ventes',homeBestIds.map(id=>products.find(p=>Number(productPath(p).match(/\/(\d+)-/)?.[1])===id)).filter(Boolean),path);return}
