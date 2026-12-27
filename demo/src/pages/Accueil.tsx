@@ -7,21 +7,36 @@ import Icone from '../ui/Icones'
 import { reduit } from '../ui/Scene3D'
 import SceneHuile from '../ui/SceneHuile'
 
-const PHOTOS = ['chantier', 'moteur', 'route', 'usine']
+/** Film d'ouverture. Une version large, une version verticale pour téléphone. */
+function useFilm() {
+  const m = '(max-aspect-ratio: 4/5)'
+  const [haut, setHaut] = useState(() => matchMedia(m).matches)
+  useEffect(() => {
+    const q = matchMedia(m), f = () => setHaut(q.matches)
+    q.addEventListener('change', f)
+    return () => q.removeEventListener('change', f)
+  }, [])
+  return haut ? 'film-haut' : 'film-large'
+}
+const economie = () => !!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
 export default function Accueil({ cat }: { cat: Produit[] }) {
   const t = useT()
-  const [i, setI] = useState(0)
-  const [pause, setPause] = useState(reduit)
+  const film = useFilm()
+  const video = useRef<HTMLVideoElement>(null)
+  const [pause, setPause] = useState(() => reduit() || economie())
   useEffect(() => {
-    if (pause) return
-    const x = setInterval(() => setI((v) => (v + 1) % PHOTOS.length), 6000)
-    return () => clearInterval(x)
-  }, [pause])
+    const v = video.current
+    if (!v) return
+    v.muted = true
+    // Lecture refusée par le navigateur : l'image fixe reste, le bouton permet de lancer.
+    if (pause) v.pause()
+    else v.play().catch((e: Error) => { if (e.name === 'NotAllowedError') setPause(true) })
+  }, [pause, film])
   return <main>
-    <section className={'accueil-hero' + (pause ? ' pause' : '')}>
-      <div className="fondu" aria-hidden="true">{PHOTOS.map((p, n) => <img key={p} src={`photos/${p}.webp`} alt="" className={n === i ? 'vu' : ''} loading={n ? 'lazy' : 'eager'} />)}</div>
-      <h1>{t(['Votre', 'Your'])} <em>{t(['partenaire', 'partner'])}</em> {t(['en', 'in'])}<br />{t(['huiles & filtres', 'oils & filters'])}</h1>
-      <button className="pause-btn" onClick={() => setPause(!pause)} aria-label={pause ? t(['Relancer les photos', 'Play the photos']) : t(['Mettre les photos en pause', 'Pause the photos'])}><Icone n={pause ? 'lecture' : 'pause'} t={16} /></button>
+    <section className="accueil-hero">
+      <div className="film" aria-hidden="true"><video key={film} ref={video} src={`film/${film}.mp4`} poster={`film/${film}.webp`} muted loop playsInline preload={pause ? 'none' : 'auto'} disablePictureInPicture tabIndex={-1} /></div>
+      <h1>{t(['Votre', 'Your'])}<br /><em>{t(['partenaire', 'partner'])}</em> {t(['en', 'in'])}<br />{t(['huiles & filtres', 'oils & filters'])}</h1>
+      <button className="pause-btn" onClick={() => setPause(!pause)} aria-label={pause ? t(['Lire le film', 'Play the film']) : t(['Mettre le film en pause', 'Pause the film'])}><Icone n={pause ? 'lecture' : 'pause'} t={16} /></button>
     </section>
     <section className="barre-rech"><div><h2>{t(['Recherche', 'Search'])}</h2><p>{t(['Vous cherchez un filtre, une huile, une marque ?', 'Looking for a filter, an oil, a brand?'])}</p><Recherche cat={cat} /></div><BlocCatalogue court /></section>
     <section className="deux-mondes">
