@@ -1,0 +1,37 @@
+:root {
+  --jaune: #ffb81c; --noir: #17181a; --gris: #5b6064; --fond: #e9ecec; --trait: #cdd2d3; --blanc: #fff;
+  --lagune: #17707d; --laterite: #a8431b;
+  font-family: 'Saira Variable', system-ui, sans-serif; color: var(--noir); background: var(--blanc); line-height: 1.5;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2 { font-stretch: 118%; font-weight: 780; line-height: 1.02; letter-spacing: -0.02em; text-wrap: balance; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--lagune); outline-offset: 2px; }
+html.lenis { scroll-behavior: auto !important; }
+
+.bouton { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; padding: .5rem 1.15rem; border: 2px solid transparent; font-weight: 650; text-decoration: none; background: none; white-space: nowrap; }
+.bouton.jaune { background: var(--jaune); } .bouton.jaune:hover { background: #ffa800; }
+.bouton.noir { background: var(--noir); color: #fff; } .bouton.noir:hover { background: #35383b; }
+.bouton.noir b { background: var(--jaune); color: var(--noir); padding: 0 .45rem; }
+.bouton.contour { border-color: var(--noir); } .bouton.contour:hover { background: var(--noir); color: #fff; }
+.bouton:disabled { opacity: .4; pointer-events: none; }
+.note { font-size: .875rem; color: var(--gris); }
+.erreur-globale { position: fixed; inset: auto 0 0; z-index: 99; background: var(--laterite); color: #fff; padding: 1rem; text-align: center; }
+.chargement { padding: 4rem; text-align: center; }
+
+.tiroir { margin: 0 0 0 auto; height: 100dvh; max-height: none; width: min(460px, 100vw); max-width: none; border: 0; padding: 0; overflow-y: auto; }
+.tiroir::backdrop { background: rgb(23 24 26 / .55); }
+.tiroir > div { padding: 1.5rem; min-height: 100%; }
+.tiroir-tete { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; } .tiroir h2 { font-size: 1.6rem; }
+.lignes li { display: flex; justify-content: space-between; gap: 1rem; align-items: center; padding: .8rem 0; border-bottom: 1px solid var(--trait); }
+.lignes strong { display: block; line-height: 1.2; overflow-wrap: anywhere; }
+.qte { display: flex; align-items: center; gap: .6rem; } .qte button { width: 44px; height: 44px; border: 2px solid var(--noir); background: none; font-size: 1.2rem; }
+.total { display: flex; justify-content: space-between; align-items: baseline; padding: 1rem 0; } .total strong { font-size: 1.5rem; }
+.formulaire { display: grid; gap: 1rem; } .formulaire label { display: grid; gap: .3rem; font-weight: 600; }
+.formulaire input, .formulaire select { padding: .7rem .8rem; border: 2px solid var(--noir); background: #fff; font-weight: 400; min-width: 0; width: 100%; min-height: 48px; }
+
