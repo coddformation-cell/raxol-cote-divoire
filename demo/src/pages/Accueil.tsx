@@ -19,9 +19,21 @@ function useFilm() {
   return haut ? 'film-haut' : 'film-large'
 }
 const economie = () => !!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
+/** Vrai dès que le visiteur a commencé à descendre. */
+function useDescendu(seuil = 40) {
+  const [d, setD] = useState(() => scrollY > seuil)
+  useEffect(() => {
+    const f = () => setD(scrollY > seuil)
+    f()
+    addEventListener('scroll', f, { passive: true })
+    return () => removeEventListener('scroll', f)
+  }, [seuil])
+  return d
+}
 export default function Accueil({ cat }: { cat: Produit[] }) {
   const t = useT()
   const film = useFilm()
+  const descendu = useDescendu()
   const video = useRef<HTMLVideoElement>(null)
   const [pause] = useState(() => reduit() || economie())
   useEffect(() => {
@@ -37,7 +49,7 @@ export default function Accueil({ cat }: { cat: Produit[] }) {
       <div className="film" aria-hidden="true"><video key={film} ref={video} src={`film/${film}.mp4?v=2`} poster={`film/${film}.webp?v=2`} muted loop playsInline preload={pause ? 'none' : 'auto'} disablePictureInPicture tabIndex={-1} /></div>
       <h1>{t(['Votre', 'Your'])}<br /><em>{t(['partenaire', 'partner'])}</em> {t(['en', 'in'])}<br />{t(['huiles & filtres', 'oils & filters'])}</h1>
     </section>
-    <section className="barre-rech"><div><h2>{t(['Recherche', 'Search'])}</h2><p>{t(['Vous cherchez un filtre, une huile, une marque ?', 'Looking for a filter, an oil, a brand?'])}</p><Recherche cat={cat} /></div><BlocCatalogue court /></section>
+    <section className={'barre-rech' + (descendu ? '' : ' cache')}><div><h2>{t(['Recherche', 'Search'])}</h2><p>{t(['Vous cherchez un filtre, une huile, une marque ?', 'Looking for a filter, an oil, a brand?'])}</p><Recherche cat={cat} /></div><BlocCatalogue court /></section>
     <section className="deux-mondes">
       <a href="#/activites"><img src="rendus/activites-ensemble.webp" alt="" width="1400" height="960" /><h2>{t(['Nos activités', 'Our activities'])}</h2></a>
       <a href="#/solutions"><img src="rendus/solutions-ensemble.webp" alt="" width="1400" height="960" /><h2>{t(['Nos solutions', 'Our solutions'])}</h2></a>
