@@ -19,14 +19,14 @@ export default function Accueil({ cat }: { cat: Produit[] }) {
   }, [pause])
   return <main>
     <section className={'accueil-hero' + (pause ? ' pause' : '')}>
-      <div className="fondu" aria-hidden="true">{PHOTOS.map((p, n) => <img key={p} src={`/photos/${p}.webp`} alt="" className={n === i ? 'vu' : ''} loading={n ? 'lazy' : 'eager'} />)}</div>
+      <div className="fondu" aria-hidden="true">{PHOTOS.map((p, n) => <img key={p} src={`photos/${p}.webp`} alt="" className={n === i ? 'vu' : ''} loading={n ? 'lazy' : 'eager'} />)}</div>
       <h1>{t(['Votre', 'Your'])} <em>{t(['partenaire', 'partner'])}</em> {t(['en', 'in'])}<br />{t(['huiles & filtres', 'oils & filters'])}</h1>
       <button className="pause-btn" onClick={() => setPause(!pause)} aria-label={pause ? t(['Relancer les photos', 'Play the photos']) : t(['Mettre les photos en pause', 'Pause the photos'])}><Icone n={pause ? 'lecture' : 'pause'} t={16} /></button>
     </section>
     <section className="barre-rech"><div><h2>{t(['Recherche', 'Search'])}</h2><p>{t(['Vous cherchez un filtre, une huile, une marque ?', 'Looking for a filter, an oil, a brand?'])}</p><Recherche cat={cat} /></div><BlocCatalogue court /></section>
     <section className="deux-mondes">
-      <a href="#/activites"><img src="/rendus/activites-ensemble.webp" alt="" width="1400" height="960" /><h2>{t(['Nos activités', 'Our activities'])}</h2></a>
-      <a href="#/solutions"><img src="/rendus/solutions-ensemble.webp" alt="" width="1400" height="960" /><h2>{t(['Nos solutions', 'Our solutions'])}</h2></a>
+      <a href="#/activites"><img src="rendus/activites-ensemble.webp" alt="" width="1400" height="960" /><h2>{t(['Nos activités', 'Our activities'])}</h2></a>
+      <a href="#/solutions"><img src="rendus/solutions-ensemble.webp" alt="" width="1400" height="960" /><h2>{t(['Nos solutions', 'Our solutions'])}</h2></a>
     </section>
     <SceneHuile />
     <Glissiere />

@@ -20,3 +20,5 @@ Démonstration du futur site : site public en français et en anglais, e-catalog
 - **Textes** : couples `[français, anglais]` dans `src/lib/contenu.ts` et dans les pages. L'espace équipe est en français seulement.
 - **3D** : tout est modélisé en code (`src/three/`). Les vignettes de `public/rendus/` se régénèrent avec `node scripts/recevoir-rendus.mjs` et `src/dev/rendus.ts`.
 - La structure s'inspire de hifi-filter.com. Aucun texte, image, logo ou code n'en vient.
+
+En ligne : https://coddformation-cell.github.io/raxol-cote-divoire/demo/ (publiée à chaque envoi sur `main`, par `.github/workflows/pages.yml`).

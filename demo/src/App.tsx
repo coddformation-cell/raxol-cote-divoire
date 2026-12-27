@@ -78,7 +78,7 @@ export default function App() {
   }
   const claire = ['activites', 'solutions'].includes(page) && !id
   return <>
-    {charge && <div className="ouverture" aria-hidden="true" onAnimationEnd={(e) => e.target === e.currentTarget && setCharge(false)}><img src="/rendus/logo-noir.png" alt="" /></div>}
+    {charge && <div className="ouverture" aria-hidden="true" onAnimationEnd={(e) => e.target === e.currentTarget && setCharge(false)}><img src="rendus/logo-noir.png" alt="" /></div>}
     {erreur && <p className="erreur-globale" role="alert">{t(["Le catalogue n'a pas pu être chargé. Rechargez la page.", 'The catalogue could not be loaded. Reload the page.'])}</p>}
     {page === 'gestion' ? contenu() : <div className="site">
       {!seule && <Entete volet={volet} setVolet={setVolet} cat={cat} sombre={!claire} nu={page === 'catalogue' || page === 'produit'} />}

@@ -18,3 +18,7 @@ const appHash=crypto.createHash('sha256').update(fs.readFileSync(path.join(outpu
 const html=fs.readFileSync(htmlPath,'utf8').replace(/(["'])\/(assets|styles\.css|app\.js|catalog-list\.json|boutique\/)/g,(_match,quote,target)=>quote+prefix+'/'+target).replaceAll(`${prefix}/app.js"`,`${prefix}/app.js?v=${appHash}"`);
 fs.writeFileSync(htmlPath,html);
 fs.writeFileSync(path.join(output,'404.html'),html);
+
+// Démo publiée dans /demo/ (construite avant avec « npm run build » dans demo/)
+const demo=path.join(root,'demo','dist');
+if(fs.existsSync(demo))fs.cpSync(demo,path.join(output,'demo'),{recursive:true});

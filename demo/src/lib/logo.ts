@@ -1,7 +1,7 @@
 // Détoure le logo fourni (JPEG sur fond blanc) pour le poser sur les objets 3D.
 export async function logoCanvas(encre: string): Promise<HTMLCanvasElement> {
   const img = new Image()
-  img.src = '/logo.jpeg'
+  img.src = 'logo.jpeg'
   await img.decode()
   const [sx, sy, sw, sh] = [60, 8, 642, 226].map((v, i) => v * (i % 2 ? img.naturalHeight / 302 : img.naturalWidth / 800))
   const c = document.createElement('canvas')

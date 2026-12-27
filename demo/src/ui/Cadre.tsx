@@ -19,7 +19,7 @@ function PleinEcran({ ouvert, fermer, nom, classe, children }: { ouvert: boolean
   }, [ouvert])
   return <dialog ref={r} className={'plein ' + classe} aria-label={nom} onClose={fermer} data-lenis-prevent>{ouvert && children}</dialog>
 }
-export const Logo = ({ ton }: { ton: 'blanc' | 'noir' | 'mono' }) => <img className="logo" src={`/rendus/logo-${ton}.png`} alt="RAXOL Côte d'Ivoire" width="1284" height="580" />
+export const Logo = ({ ton }: { ton: 'blanc' | 'noir' | 'mono' }) => <img className="logo" src={`rendus/logo-${ton}.png`} alt="RAXOL Côte d'Ivoire" width="1284" height="580" />
 
 export function Entete({ volet, setVolet, cat, sombre, nu }: { volet: Volet; setVolet: Dispatch<SetStateAction<Volet>>; cat: Produit[]; sombre: boolean; nu?: boolean }) {
   const t = useT(), l = useLangue(), { client, equipe } = useCompte(), { lignes } = usePanier()
@@ -104,8 +104,8 @@ function Menu({ fermer }: { fermer: () => void }) {
     </div>
     <div className="menu-droite">
       <BlocCatalogue clic={fermer} />
-      <a href="#/activites" onClick={fermer} className="tuile"><span>{t(['Découvrez nos', 'Discover our'])}<strong>{t(['activités', 'activities'])}</strong></span><img src="/rendus/activites-ensemble.webp" alt="" /></a>
-      <a href="#/solutions" onClick={fermer} className="tuile"><span>{t(['Découvrez nos', 'Discover our'])}<strong>solutions</strong></span><img src="/rendus/solutions-ensemble.webp" alt="" /></a>
+      <a href="#/activites" onClick={fermer} className="tuile"><span>{t(['Découvrez nos', 'Discover our'])}<strong>{t(['activités', 'activities'])}</strong></span><img src="rendus/activites-ensemble.webp" alt="" /></a>
+      <a href="#/solutions" onClick={fermer} className="tuile"><span>{t(['Découvrez nos', 'Discover our'])}<strong>solutions</strong></span><img src="rendus/solutions-ensemble.webp" alt="" /></a>
     </div>
   </>
 }
@@ -118,7 +118,7 @@ export function PlusInfos() {
 export function Triple({ actif }: { actif: 'activites' | 'solutions' | 'services' }) {
   const t = useT()
   const [vu, setVu] = useState(actif)
-  const l: ['activites' | 'solutions' | 'services', T, string][] = [['activites', ['Nos activités', 'Our activities'], '/rendus/activites-1.webp'], ['solutions', ['Nos solutions', 'Our solutions'], '/rendus/solutions-0.webp'], ['services', ['Nos services', 'Our services'], '/photos/moteur.webp']]
+  const l: ['activites' | 'solutions' | 'services', T, string][] = [['activites', ['Nos activités', 'Our activities'], 'rendus/activites-1.webp'], ['solutions', ['Nos solutions', 'Our solutions'], 'rendus/solutions-0.webp'], ['services', ['Nos services', 'Our services'], 'photos/moteur.webp']]
   return <section className="triple"><div className="triple-img">{l.map(([k, , i]) => <img key={k} src={i} alt="" loading="lazy" className={vu === k ? 'vu' : ''} />)}</div>
     <ul>{l.map(([k, n]) => <li key={k}><a href={'#/' + k} className={vu === k ? 'vu' : ''} onMouseEnter={() => setVu(k)} onFocus={() => setVu(k)}>{t(n)}</a></li>)}</ul></section>
 }

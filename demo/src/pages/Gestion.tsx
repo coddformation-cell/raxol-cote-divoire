@@ -17,7 +17,7 @@ export default function Gestion({ cat }: { cat: Produit[] }) {
   return (
     <div className="gestion">
       <header className="g-tete">
-        <a href="#/"><img src="/rendus/logo-noir.png" width="1284" height="580" alt="RAXOL, retour au site" /></a>
+        <a href="#/"><img src="rendus/logo-noir.png" width="1284" height="580" alt="RAXOL, retour au site" /></a>
         <nav aria-label="Compte">
           <a href="#/gestion/secretariat" aria-current={nom === 'secretariat' ? 'page' : undefined}>Secrétariat{attente > 0 && <b>{attente}</b>}</a>
           {equipe?.role !== 'secretariat' && <a href="#/gestion/clients" aria-current={nom === 'clients' ? 'page' : undefined}>Clients</a>}

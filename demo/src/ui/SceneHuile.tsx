@@ -74,7 +74,7 @@ export default function SceneHuile() {
       <p className="mots" aria-hidden="true">{t(['Lubrifier Filtrer Protéger', 'Lubricate Filter Protect'])}</p>
       <div className="inondation" aria-hidden="true"><svg viewBox="0 0 2400 90" preserveAspectRatio="none"><path d="M0 50 Q150 0 300 50 T600 50 T900 50 T1200 50 T1500 50 T1800 50 T2100 50 T2400 50 V90 H0Z" /></svg></div>
       <canvas ref={toile} aria-hidden="true" />
-      {sans3d && <img className="secours" src="/rendus/bidon.webp" alt="" />}
+      {sans3d && <img className="secours" src="rendus/bidon.webp" alt="" />}
       <div className="concept"><h2>{t(['Le concept Raxol', 'The Raxol concept'])}</h2><p>{t(["Une bonne huile et un bon filtre vont ensemble. Nous réunissons les deux, pour la voiture du quotidien comme pour l'engin de chantier.", 'Good oil and a good filter go together. We bring you both, for the family car as well as the site excavator.'])}</p><a className="btn" href="#/entreprise">{t(['Découvrir', 'Discover'])}</a></div>
       <div className="texte-huile"><h2>{t(["Une bonne huile coûte moins cher qu'un moteur", 'Good oil costs less than an engine'])}</h2><p>{t(['Elle refroidit, nettoie et empêche le métal de frotter contre le métal.', 'It cools, cleans and stops metal rubbing on metal.'])}</p></div>
       <div className="texte-filtre"><h2>{t(["Ce qu'il y a dans un filtre", 'What is inside a filter'])}</h2></div>

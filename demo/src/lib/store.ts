@@ -18,7 +18,7 @@ export const debutJour = (d: number) => new Date(d).setHours(0, 0, 0, 0)
 // Catalogue réel, chargé une seule fois
 let promesse: Promise<Produit[]> | null = null
 export const chargerCatalogue = () =>
-  (promesse ??= fetch('/catalogue.json').then((r) => {
+  (promesse ??= fetch('catalogue.json').then((r) => {
     if (!r.ok) throw new Error('catalogue')
     return r.json()
   }))

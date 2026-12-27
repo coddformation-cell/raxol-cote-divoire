@@ -23,7 +23,7 @@ for (const p of src) {
   const long = slug.replace(/-/g, ' ').toUpperCase()
   // Beaucoup de titres sont tronqués ou génériques : la référence se trouve souvent dans l'adresse
   const nom = /\.\.\.|…/.test(p.title) || (!/\d/.test(p.title) && /\d/.test(long)) ? long : p.title.replace(/\s+/g, ' ').trim()
-  const image = /default/.test(p.image) && /fr-default/.test(p.image) ? '' : p.image.replace('/assets/reference/products/', '/produits/')
+  const image = /default/.test(p.image) && /fr-default/.test(p.image) ? '' : p.image.replace('/assets/reference/products/', 'produits/')
   out.push({ id: +id, nom, prix, image, type: type(nom + ' ' + p.title), marque: marque[cat] || '' })
 }
 fs.writeFileSync(new URL('../public/catalogue.json', import.meta.url), JSON.stringify(out))

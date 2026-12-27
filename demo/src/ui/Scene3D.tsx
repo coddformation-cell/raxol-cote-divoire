@@ -8,7 +8,7 @@ export default function Scene3D({ jeu, fixe, sel = -1, choisir, label }: { jeu: 
   const m = useRef<Maquette | null>(null)
   const clic = useRef(choisir)
   const [ko, setKo] = useState(false)
-  const image = `/rendus/${jeu}-${fixe ?? 'ensemble'}.webp`
+  const image = `rendus/${jeu}-${fixe ?? 'ensemble'}.webp`
   const interactif = !!choisir
   useEffect(() => { clic.current = choisir })
   useEffect(() => {

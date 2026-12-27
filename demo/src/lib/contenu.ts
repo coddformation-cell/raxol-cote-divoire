@@ -82,37 +82,37 @@ export type Activite = { slug: string; z: number; icone: string; groupe: 0 | 1; 
 export const GROUPES: T[] = [['Sur le terrain', 'In the field'], ['Transport et atelier', 'Transport and workshop']]
 export const ACTIVITES: Activite[] = [
   {
-    slug: 'chantier', z: 1, icone: 'pelle', groupe: 0, photo: '/photos/chantier.webp', nom: ['Chantier et BTP', 'Construction'], court: ['Chantier', 'Construction'],
+    slug: 'chantier', z: 1, icone: 'pelle', groupe: 0, photo: 'photos/chantier.webp', nom: ['Chantier et BTP', 'Construction'], court: ['Chantier', 'Construction'],
     titre: ['Garder les engins au travail', 'Keep your machines working'],
     texte: ["Pelles, grues et chargeuses tournent toute la journée dans la poussière. Un arrêt bloque le reste de l'équipe.", 'Excavators, cranes and loaders run all day in the dust. One breakdown holds up the whole crew.'],
     besoins: [['hydraulique', ["Bras, godet et flèche dépendent d'une huile hydraulique propre.", 'Arm, bucket and boom all depend on clean hydraulic oil.']], ['air', ['Le terrassement soulève une poussière fine qui colmate vite les filtres.', 'Earthworks raise fine dust that clogs filters quickly.']], ['carburant', ['Le gasoil livré en fût ou en cuve doit être filtré avant les injecteurs.', 'Diesel delivered in drums or tanks must be filtered before the injectors.']]],
   },
   {
-    slug: 'mine', z: 2, icone: 'pioche', groupe: 0, photo: '/rendus/activites-2.webp', nom: ['Mines et carrières', 'Mining and quarrying'], court: ['Mine', 'Mining'],
+    slug: 'mine', z: 2, icone: 'pioche', groupe: 0, photo: 'rendus/activites-2.webp', nom: ['Mines et carrières', 'Mining and quarrying'], court: ['Mine', 'Mining'],
     titre: ['Tenir face à la poussière', 'Stand up to the dust'],
     texte: ['Les tombereaux et les concasseurs travaillent dans un air chargé de particules dures. La filtration y compte autant que le carburant.', 'Dump trucks and crushers work in air full of hard particles. Filtration matters as much as fuel.'],
     besoins: [['air', ["C'est la première protection du moteur sur une carrière.", 'It is the first line of defence for an engine in a quarry.']], ['moteur', ["Un moteur très chargé chauffe davantage, et l'huile vieillit plus vite.", 'A heavily loaded engine runs hotter, and its oil ages faster.']], ['hydraulique', ['Les vérins de benne soulèvent des charges énormes à chaque rotation.', 'Tipper cylinders lift huge loads on every trip.']]],
   },
   {
-    slug: 'agriculture', z: 3, icone: 'tracteur', groupe: 0, photo: '/rendus/activites-3.webp', nom: ['Agriculture et plantations', 'Agriculture and plantations'], court: ['Agriculture', 'Agriculture'],
+    slug: 'agriculture', z: 3, icone: 'tracteur', groupe: 0, photo: 'rendus/activites-3.webp', nom: ['Agriculture et plantations', 'Agriculture and plantations'], court: ['Agriculture', 'Agriculture'],
     titre: ['Prêt pour la récolte', 'Ready for harvest'],
     texte: ["Tracteurs et motopompes travaillent souvent loin du garage. L'entretien se prépare avant la saison.", 'Tractors and pumps often work far from the workshop. Servicing is best planned before the season.'],
     besoins: [['moteur', ["Une vidange avant la saison évite l'arrêt en pleine récolte.", 'An oil change before the season avoids a stop in mid-harvest.']], ['carburant', ["Le gasoil stocké longtemps prend l'eau. Le filtre la sépare.", 'Diesel stored for a long time takes on water. The filter separates it.']], ['refroidissement', ['Par forte chaleur, le radiateur travaille à pleine charge.', 'In high heat the radiator works at full load.']]],
   },
   {
-    slug: 'port', z: 0, icone: 'ancre', groupe: 1, photo: '/rendus/activites-0.webp', nom: ['Port et manutention', 'Port and handling'], court: ['Port', 'Port'],
+    slug: 'port', z: 0, icone: 'ancre', groupe: 1, photo: 'rendus/activites-0.webp', nom: ['Port et manutention', 'Port and handling'], court: ['Port', 'Port'],
     titre: ['Décharger sans attendre', 'Unload without waiting'],
     texte: ["Portiques, chariots et cavaliers s'enchaînent autour des navires. L'air marin attaque le métal et les circuits.", 'Gantries, forklifts and carriers work non-stop around the ships. Sea air attacks metal and circuits.'],
     besoins: [['hydraulique', ['Levage et direction passent par le même circuit hydraulique.', 'Lifting and steering share the same hydraulic circuit.']], ['transmission', ['Les chariots changent de sens sans arrêt, et la boîte chauffe.', 'Forklifts change direction constantly, and the gearbox heats up.']], ['moteur', ['Les longues heures au ralenti salissent l’huile.', 'Long hours idling make the oil dirty.']]],
   },
   {
-    slug: 'transport', z: 5, icone: 'camion', groupe: 1, photo: '/photos/route.webp', nom: ['Transport routier', 'Road transport'], court: ['Transport', 'Transport'],
+    slug: 'transport', z: 5, icone: 'camion', groupe: 1, photo: 'photos/route.webp', nom: ['Transport routier', 'Road transport'], court: ['Transport', 'Transport'],
     titre: ['Faire durer les kilomètres', 'Make every kilometre last'],
     texte: ["Camions et cars parcourent de longues distances, souvent chargés. L'entretien régulier coûte moins cher qu'une panne au bord de la route.", 'Trucks and coaches cover long distances, often fully loaded. Regular servicing costs less than a roadside breakdown.'],
     besoins: [['carburant', ['Un gasoil bien filtré protège les injecteurs sur les longs trajets.', 'Well-filtered diesel protects the injectors on long trips.']], ['moteur', ['La 15W40 est courante sur les moteurs diesel de poids lourds.', '15W40 is common in heavy-duty diesel engines.']], ['transmission', ['Boîte et pont encaissent la charge à chaque démarrage.', 'Gearbox and axle take the load at every start.']]],
   },
   {
-    slug: 'garage', z: 4, icone: 'cle', groupe: 1, photo: '/photos/moteur.webp', nom: ['Garages et ateliers', 'Garages and workshops'], court: ['Garage', 'Garage'],
+    slug: 'garage', z: 4, icone: 'cle', groupe: 1, photo: 'photos/moteur.webp', nom: ['Garages et ateliers', 'Garages and workshops'], court: ['Garage', 'Garage'],
     titre: ['La bonne référence du premier coup', 'The right reference, first time'],
     texte: ["Un garage reçoit toutes les marques. Trouver vite le bon filtre et la bonne huile fait gagner du temps sur chaque voiture.", 'A garage sees every make. Finding the right filter and oil quickly saves time on every car.'],
     besoins: [['moteur', ["L'huile et son filtre se changent ensemble.", 'Oil and filter are changed together.']], ['transmission', ['Boîtes automatiques, CVT et double embrayage ont chacune leur huile.', 'Automatic, CVT and dual clutch gearboxes each have their own oil.']], ['refroidissement', ['Un niveau qui baisse signale souvent une fuite.', 'A dropping level often points to a leak.']]],
@@ -122,31 +122,31 @@ export const ACTIVITES: Activite[] = [
 export type Service = { slug: string; icone: string; photo: string; nom: T; titre: T; texte: T; suite: [T, T][]; bouton: [T, string] }
 export const SERVICES: Service[] = [
   {
-    slug: 'tout-au-meme-endroit', icone: 'boite', photo: '/photos/moteur.webp', nom: ['Tout au même endroit', 'Everything in one place'], titre: ['Un seul fournisseur', 'One supplier'],
+    slug: 'tout-au-meme-endroit', icone: 'boite', photo: 'photos/moteur.webp', nom: ['Tout au même endroit', 'Everything in one place'], titre: ['Un seul fournisseur', 'One supplier'],
     texte: ["Huiles, filtres et liquides pour toutes vos machines, avec un seul interlocuteur à Abidjan.", 'Oils, filters and fluids for all your machines, with a single contact in Abidjan.'],
     suite: [[['Cinq marques', 'Five brands'], ['RAXOL, HIFI Filter, Fleetguard, STEP Filters et Lukoil sont réunis dans le même catalogue.', 'RAXOL, HIFI Filter, Fleetguard, STEP Filters and Lukoil all sit in the same catalogue.']], [['Du bidon au fût', 'From bottle to drum'], ['Les huiles existent en 1, 5, 20 et 200 litres selon la référence.', 'Oils come in 1, 5, 20 and 200 litres depending on the reference.']]],
     bouton: [['Voir les marques', 'See the brands'], '#/marques'],
   },
   {
-    slug: 'stock', icone: 'stock', photo: '/photos/usine.webp', nom: ['Stock et disponibilité', 'Stock and availability'], titre: ['Savoir ce qui est en stock', 'Know what is in stock'],
+    slug: 'stock', icone: 'stock', photo: 'photos/usine.webp', nom: ['Stock et disponibilité', 'Stock and availability'], titre: ['Savoir ce qui est en stock', 'Know what is in stock'],
     texte: ['Connecté à votre compte, vous voyez la quantité restante avant de commander.', 'Once signed in, you see the quantity left before you order.'],
     suite: [[['Mis à jour à chaque vente', 'Updated with every sale'], ["Quand le secrétariat enregistre une vente ou une livraison, le stock change aussitôt sur le site.", 'When the office records a sale or a delivery, the stock changes on the site straight away.']], [['Produit épuisé', 'Out of stock'], ["L'équipe est prévenue automatiquement et vous pouvez demander une date.", 'The team is alerted automatically and you can ask for a date.']]],
     bouton: [['Ouvrir le catalogue', 'Open the catalogue'], '#/catalogue'],
   },
   {
-    slug: 'outils', icone: 'loupe', photo: '/photos/route.webp', nom: ['Recherche et catalogue', 'Search and catalogue'], titre: ['Trouver sans perdre de temps', 'Find it without losing time'],
+    slug: 'outils', icone: 'loupe', photo: 'photos/route.webp', nom: ['Recherche et catalogue', 'Search and catalogue'], titre: ['Trouver sans perdre de temps', 'Find it without losing time'],
     texte: ["Tapez une référence, même avec des espaces en trop. Le catalogue propose les produits pendant que vous écrivez.", 'Type a reference, even with stray spaces. The catalogue suggests products as you type.'],
     suite: [[['Par référence', 'By reference'], ['« lf 3460 » et « LF3460 » donnent le même résultat.', '“lf 3460” and “LF3460” give the same result.']], [['Listes de prix', 'Price lists'], ['Chaque famille de produits se télécharge en fichier Excel.', 'Every product family can be downloaded as an Excel file.']]],
     bouton: [['Voir la documentation', 'See the documentation'], '#/documentation'],
   },
   {
-    slug: 'conseil', icone: 'casque', photo: '/photos/chantier.webp', nom: ['Conseil et support', 'Advice and support'], titre: ['Quelqu’un pour répondre', 'Someone to answer'],
+    slug: 'conseil', icone: 'casque', photo: 'photos/chantier.webp', nom: ['Conseil et support', 'Advice and support'], titre: ['Quelqu’un pour répondre', 'Someone to answer'],
     texte: ["Vous ne connaissez pas la référence ? Donnez-nous la marque, le modèle et le numéro inscrit sur l'ancien filtre.", 'Not sure of the reference? Give us the make, the model and the number printed on the old filter.'],
     suite: [[['Par téléphone', 'By phone'], ['Trois lignes pour joindre l’équipe à Abidjan.', 'Three lines to reach the team in Abidjan.']], [['Par message', 'By message'], ['Votre demande arrive directement au secrétariat.', 'Your request goes straight to the office.']]],
     bouton: [['Nous contacter', 'Contact us'], '#/contact'],
   },
   {
-    slug: 'compte-client', icone: 'compte', photo: '/photos/moteur.webp', nom: ['Votre espace client', 'Your customer area'], titre: ['Commander depuis votre compte', 'Order from your account'],
+    slug: 'compte-client', icone: 'compte', photo: 'photos/moteur.webp', nom: ['Votre espace client', 'Your customer area'], titre: ['Commander depuis votre compte', 'Order from your account'],
     texte: ['Créez un compte pour commander en ligne et retrouver toutes vos demandes.', 'Create an account to order online and find all your requests in one place.'],
     suite: [[['Suivi des commandes', 'Order tracking'], ['Vous voyez si la commande est en attente ou déjà traitée.', 'You can see whether an order is waiting or already processed.']], [['Commander à nouveau', 'Order again'], ['Une ancienne commande se reprend en un clic.', 'Repeat a past order in one click.']]],
     bouton: [['Créer un compte', 'Create an account'], '#/inscription'],
@@ -156,7 +156,7 @@ export const SERVICES: Service[] = [
 export type Article = { slug: string; tag: T; photo: string; titre: T; chapeau: T; corps: [T, T][]; type: string }
 export const ARTICLES: Article[] = [
   {
-    slug: 'choisir-viscosite', tag: ['Conseils', 'Advice'], photo: '/photos/moteur.webp', type: 'Huiles',
+    slug: 'choisir-viscosite', tag: ['Conseils', 'Advice'], photo: 'photos/moteur.webp', type: 'Huiles',
     titre: ['5W40, 10W40, 15W40 : que veulent dire ces chiffres ?', '5W40, 10W40, 15W40: what do the numbers mean?'],
     chapeau: ["Deux nombres suffisent à décrire comment une huile se comporte à froid et à chaud.", 'Two numbers are enough to describe how an oil behaves cold and hot.'],
     corps: [
@@ -166,7 +166,7 @@ export const ARTICLES: Article[] = [
     ],
   },
   {
-    slug: 'filtre-air-harmattan', tag: ['Conseils', 'Advice'], photo: '/photos/chantier.webp', type: 'Filtres à air',
+    slug: 'filtre-air-harmattan', tag: ['Conseils', 'Advice'], photo: 'photos/chantier.webp', type: 'Filtres à air',
     titre: ["Harmattan : l'air sec fatigue vos filtres", 'Harmattan: dry air is hard on your filters'],
     chapeau: ['La poussière du Sahara est très fine. Elle colmate un filtre à air plus vite que le reste de l’année.', 'Saharan dust is very fine. It clogs an air filter faster than at any other time of year.'],
     corps: [
@@ -176,7 +176,7 @@ export const ARTICLES: Article[] = [
     ],
   },
   {
-    slug: 'eau-dans-le-gasoil', tag: ['Produits', 'Products'], photo: '/photos/usine.webp', type: 'Filtres à gasoil',
+    slug: 'eau-dans-le-gasoil', tag: ['Produits', 'Products'], photo: 'photos/usine.webp', type: 'Filtres à gasoil',
     titre: ["De l'eau dans le gasoil, et après ?", 'Water in your diesel: what next?'],
     chapeau: ["Avec la chaleur et l'humidité, l'eau se dépose au fond des cuves et des réservoirs.", 'With heat and humidity, water settles at the bottom of tanks.'],
     corps: [
