@@ -2,8 +2,8 @@
 //  1. node scripts/recevoir-rendus.mjs <dossier>   (et npm run dev dans une autre fenêtre)
 //  2. dans la console du navigateur, sur http://localhost:5173 :
 //       const m = await import('/src/dev/film.ts')
-//       await m.filmer({ L: 1600, H: 900, n: 14, dossier: 'large' })
-//       await m.filmer({ L: 540, H: 960, n: 12, dossier: 'haut' })
+//       await m.filmer({ L: 1600, H: 900, n: 16, dossier: 'large' })
+//       await m.filmer({ L: 540, H: 960, n: 14, dossier: 'haut' })
 //  3. node scripts/film.mjs <dossier> [large ou haut]
 import { execFile } from 'node:child_process'
 import fs from 'node:fs'
@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url'
 import { promisify } from 'node:util'
 const lancer = promisify(execFile)
 const src = process.argv[2], sortie = fileURLToPath(new URL('../public/film/', import.meta.url))
-const ORDRE = ['huile', 'bidon', 'ligne', 'papier', 'filtre', 'moteur', 'entrepot', 'famille'], IPS = 24, FONDU = 0.35
+const ORDRE = ['enseigne', 'huile', 'ligne', 'papier', 'filtre', 'moteur', 'entrepot', 'gamme'], IPS = 24, FONDU = 0.35
 fs.mkdirSync(sortie, { recursive: true })
 await Promise.all([['large', 25], ['haut', 26]].filter(([d]) => !process.argv[3] || d === process.argv[3]).map(async ([d, crf]) => {
   const n = ORDRE.map((p) => fs.readdirSync(path.join(src, d)).filter((f) => f.startsWith(p + '-')).length)

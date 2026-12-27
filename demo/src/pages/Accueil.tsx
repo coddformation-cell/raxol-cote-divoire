@@ -34,7 +34,7 @@ export default function Accueil({ cat }: { cat: Produit[] }) {
   }, [pause, film])
   return <main>
     <section className="accueil-hero">
-      <div className="film" aria-hidden="true"><video key={film} ref={video} src={`film/${film}.mp4`} poster={`film/${film}.webp`} muted loop playsInline preload={pause ? 'none' : 'auto'} disablePictureInPicture tabIndex={-1} /></div>
+      <div className="film" aria-hidden="true"><video key={film} ref={video} src={`film/${film}.mp4?v=2`} poster={`film/${film}.webp?v=2`} muted loop playsInline preload={pause ? 'none' : 'auto'} disablePictureInPicture tabIndex={-1} /></div>
       <h1>{t(['Votre', 'Your'])}<br /><em>{t(['partenaire', 'partner'])}</em> {t(['en', 'in'])}<br />{t(['huiles & filtres', 'oils & filters'])}</h1>
     </section>
     <section className="barre-rech"><div><h2>{t(['Recherche', 'Search'])}</h2><p>{t(['Vous cherchez un filtre, une huile, une marque ?', 'Looking for a filter, an oil, a brand?'])}</p><Recherche cat={cat} /></div><BlocCatalogue court /></section>
